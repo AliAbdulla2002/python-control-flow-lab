@@ -47,19 +47,20 @@ def check_letter():
 
     # Your control flow logic goes here
 
-    user = input("Enter a letter (A-Z or a-z):")
+    user = input("Enter a letter (A-Z or a-z): ")
 
-    if len(user) == 1:
+    if len(user) == 1 and user.isalpha():
 
         if user.lower() in 'aeiou':
 
-            print(f"the letter {user} is a vowel")
+            print(f"The letter {user} is a vowel.")
 
         else: 
 
-            print(f"the letter {user} is a consonant")
+            print(f"The letter {user} is a consonant.")
 
-    else: print ("Invalid input. please enter exactly one alphabetical letter.")
+    else: 
+        print("Invalid input. Please enter exactly one alphabetical letter.")
 
 # Call the function
 check_letter()
@@ -86,7 +87,7 @@ def check_voting_eligibility():
 
     # Your control flow logic goes here
 
-    age = int (input("Please enter your age: "))
+    age = int(input("Please enter your age: "))
 
     voting = 18
     
@@ -128,7 +129,7 @@ def calculate_dog_years():
 
     # Your control flow logic goes here
 
-    dogage = int (input("Input a dog's age: "))
+    dogage = int(input("Input a dog's age: "))
 
     if dogage < 0:
 
@@ -142,7 +143,7 @@ def calculate_dog_years():
 
     else:
 
-        dogyears = 20 + ( ( dogage - 2 ) *  7 )
+        dogyears = 20 + ((dogage - 2) * 7)
 
         print(f"The dogs age in doge years is {dogyears}.")
 
@@ -178,25 +179,25 @@ def weather_advice():
 
     raining = input("Is it raining? (yes/no): ").strip().lower()
 
-    if cold == 'yes' and raining == 'yes':
+    if cold not in ['yes', 'no'] or raining not in ['yes', 'no']:
+
+        print("Invalid input. Please answer with 'yes' or 'no'.")
+
+    elif cold == 'yes' and raining == 'yes':
 
         print("Wear a waterproof coat.")
 
-    elif cold == 'yes' and not raining == 'yes':
+    elif cold == 'yes' and raining == 'no':
 
         print("Wear a warm coat.")
 
-    elif not cold == 'yes' and raining == 'yes':
+    elif cold == 'no' and raining == 'yes':
 
         print("Carry an umbrella.")
 
-    elif not cold == 'yes' and not raining == 'yes':
-
-        print("Wear light clothing.")
-
     else:
 
-        print("Invalid input. Please answer with 'yes' or 'no'.")
+        print("Wear light clothing.")
 
 # Call the function
 
